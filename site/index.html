@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gusto D'Oro | La carte</title>
+  <meta name="description" content="Gusto D'Oro, savourez la différence : pizzas, panuzzo, tacos, burgers et gratinades. Composez votre commande et envoyez-la par WhatsApp.">
+  <meta name="theme-color" content="#FBF7EC">
+  <meta property="og:title" content="Gusto D'Oro">
+  <meta property="og:description" content="Savourez la différence. Découvrez notre carte.">
+  <link rel="icon" href="assets/icone.png">
+  <link rel="apple-touch-icon" href="assets/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Oswald:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="ferme">
+
+  <!-- Page de garde : la couverture du livre -->
+  <div class="livre" id="garde">
+    <div class="couverture">
+      <div class="face recto cadre">
+        <img class="coin hg" src="assets/coin.png" alt="" width="110" height="110">
+        <img class="coin hd" src="assets/coin.png" alt="" width="110" height="110">
+        <img class="coin bg" src="assets/coin.png" alt="" width="110" height="110">
+        <img class="coin bd" src="assets/coin.png" alt="" width="110" height="110">
+        <h1><img src="assets/logo.png" alt="Gusto D'Oro, savourez la différence" width="1100" height="417"></h1>
+        <p class="mot-carte">Menu</p>
+        <button type="button" class="btn plein" id="ouvrir">Ouvrir la carte</button>
+        <p class="bientot">Ouverture prochaine</p>
+        <img class="deco deco-ble" src="assets/ble.png" alt="" width="171" height="180">
+        <img class="deco deco-olive" src="assets/olive.png" alt="" width="164" height="150">
+        <img class="deco deco-burger" src="assets/burger.png" alt="" width="168" height="190">
+      </div>
+      <div class="face verso" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div id="site" tabindex="-1" inert>
+    <a class="evitement" href="#carte">Aller à la carte</a>
+    <header class="entete">
+      <img src="assets/logo.png" alt="Gusto D'Oro, savourez la différence" width="1100" height="417">
+      <p>Ouverture prochaine. Découvrez déjà la carte.</p>
+    </header>
+
+    <nav class="onglets" aria-label="Catégories"><ul id="onglets"></ul></nav>
+
+    <main id="carte" translate="no"></main>
+
+    <section class="bloc" id="supplements"></section>
+
+    <section class="bloc avis" id="avis">
+      <h2>Avis Google</h2>
+      <div id="avis-contenu"></div>
+    </section>
+
+    <footer>
+      <img src="assets/toque.png" alt="" width="220" height="41" loading="lazy">
+      <p id="infos"></p>
+      <a href="carte.html">Voir la carte en photos</a>
+    </footer>
+  </div>
+
+  <div class="barre" id="barre">
+    <a class="btn" id="appeler" href="#">Appeler</a>
+    <button type="button" class="btn plein" id="voir-panier">Panier <span id="total-barre">vide</span></button>
+  </div>
+
+  <!-- Choix d'un plat -->
+  <dialog id="fiche" aria-labelledby="fiche-nom">
+    <form method="dialog" id="fiche-form"></form>
+  </dialog>
+
+  <!-- Panier -->
+  <dialog id="panier" aria-labelledby="panier-titre">
+    <div class="tete">
+      <h2 id="panier-titre">Votre commande</h2>
+      <button type="button" class="fermer" data-fermer aria-label="Fermer le panier">×</button>
+    </div>
+    <ul id="lignes"></ul>
+    <p class="vide" id="panier-vide">Votre panier est vide. Ajoutez un plat avec le bouton +.</p>
+    <form id="commande">
+      <p class="total"><span>Total</span> <strong id="total"></strong></p>
+      <fieldset>
+        <legend>Comment la voulez-vous ?</legend>
+        <label><input type="radio" name="mode" value="À emporter" checked> À emporter</label>
+        <label><input type="radio" name="mode" value="Sur place"> Sur place</label>
+        <label><input type="radio" name="mode" value="Livraison"> Livraison</label>
+      </fieldset>
+      <label class="champ">Votre nom <input name="nom" required autocomplete="name"></label>
+      <label class="champ" id="champ-adresse" hidden>Adresse de livraison <input name="adresse" autocomplete="street-address"></label>
+      <label class="champ">Remarque (facultatif) <textarea name="remarque" rows="2"></textarea></label>
+      <button class="btn plein whatsapp">Commander sur WhatsApp</button>
+      <p class="message" id="message" role="status"></p>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status"></p>
+
+  <script src="config.js"></script>
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+:root {
+  --papier: #FBF7EC;
+  --encre: #050505;
+  --brun: #92765A;
+  --brun-texte: #6E5640;
+  --vert: #249237;
+  --vert-fonce: #1A6E29;
+  --rouge: #C42A1F;
+  --titre: "Montserrat", system-ui, sans-serif;
+  --carte: "Oswald", "Arial Narrow", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding: 76px 0 96px; -webkit-tap-highlight-color: rgb(146 118 90 / .25); }
+body {
+  background: var(--papier);
+  color: var(--encre);
+  font: 300 1.0625rem/1.45 var(--carte);
+  -webkit-text-size-adjust: 100%;
+}
+body.ferme { overflow: hidden; }
+[hidden] { display: none !important; }
+img { max-width: 100%; height: auto; }
+ul { list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: .6em 1.4em;
+  font: 600 1rem var(--titre);
+  background: var(--papier); color: var(--encre);
+  border: 2px solid var(--encre); border-radius: 6px;
+  text-decoration: none; cursor: pointer; touch-action: manipulation;
+  transition: transform .12s ease-out;
+}
+.btn:active, .plus:active { transform: scale(.97); }
+.btn.plein { background: var(--encre); color: var(--papier); }
+@media (hover: hover) { .btn:hover, .qte button:hover, .onglets a:hover { box-shadow: 0 0 0 2px var(--brun); } }
+.evitement { position: absolute; left: 8px; top: -80px; padding: 10px 16px; background: var(--encre); color: var(--papier); border-radius: 6px; }
+.evitement:focus { top: 8px; }
+.btn.whatsapp { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; width: 100%; }
+
+/* ---------- Page de garde ---------- */
+/* Le livre : la couverture pivote sur sa tranche gauche */
+.livre {
+  position: fixed; inset: 0; z-index: 20; overflow: hidden;
+  perspective: 2200px; perspective-origin: 30% 50%;
+}
+.couverture {
+  position: absolute; inset: 0;
+  transform-origin: left center; transform-style: preserve-3d;
+}
+.face { position: absolute; inset: 0; background: var(--papier); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.verso { transform: rotateY(180deg); background: #EFE6D2; box-shadow: inset 40px 0 60px -30px rgb(60 40 20 / .35); }
+/* tranche et ombre de la reliure */
+.recto { box-shadow: inset 18px 0 24px -18px rgb(60 40 20 / .45); }
+
+.livre.ouvre { opacity: 0; pointer-events: none; transition: opacity .25s ease-out .85s; }
+.livre.ouvre .couverture { transform: rotateY(-125deg); transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .livre.ouvre { transition: opacity .2s ease; }
+  .livre.ouvre .couverture { transform: none; }
+}
+.recto {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(12px, 3vh, 32px); padding: 40px 36px; text-align: center;
+}
+/* double filet + volutes, repris du menu imprimé */
+.cadre::before {
+  content: ""; position: absolute; pointer-events: none;
+  inset: 14px; border: 2px solid var(--brun); outline: 1px solid var(--brun); outline-offset: -7px;
+}
+.coin { position: absolute; width: clamp(56px, 13vw, 100px); pointer-events: none; }
+.hg { left: 8px; top: 8px; }
+.hd { right: 8px; top: 8px; transform: scaleX(-1); }
+.bg { left: 8px; bottom: 8px; transform: scaleY(-1); }
+.bd { right: 8px; bottom: 8px; transform: scale(-1); }
+.recto h1 { width: min(440px, 92%); line-height: 0; }
+.mot-carte { font: 700 clamp(3.5rem, 17vw, 7rem)/1 Georgia, "Times New Roman", serif; letter-spacing: .02em; text-transform: uppercase; }
+.bientot { font-size: 1.1rem; color: var(--brun-texte); }
+.deco { position: absolute; pointer-events: none; }
+.deco-ble { left: 18px; top: 13%; width: clamp(60px, 16vw, 150px); }
+.deco-olive { right: 18px; bottom: 15%; width: clamp(60px, 16vw, 150px); }
+.deco-burger { left: 34px; bottom: 62px; width: clamp(60px, 15vw, 140px); }
+
+/* ---------- En-tête et onglets ---------- */
+#site { padding-bottom: 96px; outline: none; }
+.entete { text-align: center; padding: 28px 20px 16px; }
+.entete img { width: min(320px, 78%); }
+.entete p { color: var(--brun-texte); margin-top: 8px; }
+
+.onglets {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--papier); border-block: 1px solid var(--brun);
+}
+.onglets ul {
+  position: relative; display: flex; gap: 4px; overflow-x: auto;
+  max-width: 780px; margin: auto; padding: 8px 12px; scrollbar-width: none;
+}
+.onglets li:first-child { margin-left: auto; }
+.onglets li:last-child { margin-right: auto; }
+.onglets a {
+  display: block; white-space: nowrap; padding: 8px 12px; border-radius: 6px;
+  font: 600 .9rem var(--titre); text-decoration: none;
+}
+.onglets a[aria-current] { background: var(--encre); color: var(--papier); }
+
+/* ---------- La carte ---------- */
+.bloc { position: relative; max-width: 780px; margin: 0 auto; padding: 44px 20px 12px; }
+.bloc h2 { font: 600 clamp(1.7rem, 7vw, 2.3rem)/1.15 var(--titre); text-align: center; text-wrap: balance; }
+.dessin { display: block; width: auto; height: 92px; margin: 0 auto 12px; }
+.sous { text-align: center; margin-top: 2px; }
+.plats { margin-top: 22px; }
+.plats li { padding: 7px 0; }
+.ligne { display: flex; align-items: center; gap: 8px; }
+.ligne h3 { font: 600 1.18rem/1.25 var(--carte); }
+.points { flex: 1; min-width: 12px; height: .7em; border-bottom: 3px dotted var(--encre); opacity: .55; }
+.prix { font: 600 1rem var(--titre); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plats p { color: #2c2620; padding-right: 52px; }
+.plus {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid var(--encre); background: transparent; color: var(--encre);
+  font: 600 1.4rem/1 var(--titre); cursor: pointer; touch-action: manipulation;
+  transition: transform .12s ease-out;
+}
+@media (hover: hover) { .plus:hover { background: var(--encre); color: var(--papier); } }
+.note { text-align: right; margin-top: 10px; color: var(--brun-texte); }
+#supplements .plats li { padding: 3px 0; }
+
+.avis { text-align: center; }
+.avis p { margin: 12px auto; max-width: 46ch; }
+.avis blockquote { margin: 20px 0; }
+.avis cite { color: var(--brun-texte); }
+.etoiles { color: #8A6300; font-size: 1.3rem; }
+.avis .btn { margin-top: 8px; }
+
+footer { text-align: center; padding: 48px 20px 24px; }
+footer p { margin: 10px 0; }
+
+/* ---------- Barre du bas ---------- */
+.barre {
+  position: fixed; z-index: 10; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: center; gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--papier); border-top: 1px solid var(--brun);
+}
+.barre .btn:first-child { flex: 0 1 180px; }
+.barre .btn:last-child { flex: 1 1 auto; max-width: 400px; }
+
+/* ---------- Dialogues ---------- */
+dialog {
+  width: min(560px, 100%); max-width: 100%; max-height: 90dvh;
+  margin: auto auto 0; padding: 20px;
+  background: var(--papier); color: var(--encre);
+  border: 2px solid var(--brun); border-radius: 14px 14px 0 0;
+  overscroll-behavior: contain;
+}
+@media (min-width: 700px) { dialog { margin: auto; border-radius: 14px; } }
+dialog::backdrop { background: rgb(40 28 16 / .55); }
+body:has(dialog[open]) { overflow: hidden; }
+.tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.tete h2 { font: 600 1.4rem/1.25 var(--titre); }
+.fermer { flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; background: none; color: var(--encre); font-size: 2rem; cursor: pointer; }
+.desc { margin-top: 4px; }
+fieldset { border: 0; margin-top: 18px; }
+legend { font: 600 1rem var(--titre); margin-bottom: 4px; }
+.case { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px dotted var(--brun); cursor: pointer; }
+.case span { margin-left: auto; font: 500 .9rem var(--titre); }
+.case.formule { margin-top: 16px; border: 2px solid var(--brun); border-radius: 8px; padding: 4px 12px; }
+input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-color: var(--vert-fonce); }
+.champ { display: block; margin-top: 14px; font: 500 .95rem var(--titre); }
+.champ input, .champ textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 11px 12px;
+  font: 400 1rem var(--carte); color: var(--encre); background: #fff;
+  border: 1px solid var(--brun); border-radius: 6px;
+}
+.pied { position: sticky; bottom: -20px; display: flex; gap: 14px; align-items: center; margin: 12px -20px -20px; padding: 14px 20px; background: var(--papier); border-top: 1px solid var(--brun); }
+.pied .btn { flex: 1; }
+.qte { display: flex; align-items: center; gap: 10px; font: 600 1.05rem var(--titre); }
+.qte button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--encre); background: none; color: var(--encre); font-size: 1.25rem; cursor: pointer; touch-action: manipulation; }
+#lignes li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px dotted var(--brun); }
+#lignes li > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+#lignes b { font: 600 1.1rem var(--carte); display: block; }
+#lignes small { display: block; font-size: .92rem; }
+.vide { margin: 24px 0; }
+.total { display: flex; justify-content: space-between; margin-top: 14px; font: 600 1.3rem var(--titre); }
+#commande fieldset { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+#commande fieldset label { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.whatsapp { margin-top: 18px; }
+.message { margin-top: 10px; text-align: center; }
+.message:empty { display: none; }
+
+.toast {
+  position: fixed; z-index: 30; left: 50%; bottom: 92px; transform: translate(-50%, 8px);
+  width: max-content; max-width: calc(100% - 32px); padding: 10px 16px; text-align: center;
+  background: var(--encre); color: var(--papier); border-radius: 6px; font-weight: 400;
+  opacity: 0; visibility: hidden; transition: opacity .2s ease-out, transform .2s ease-out, visibility .2s;
+}
+.toast.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .plus, .toast { transition: none; }
+}
