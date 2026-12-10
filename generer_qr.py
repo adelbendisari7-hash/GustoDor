@@ -19,7 +19,7 @@ base = sys.argv[1].rstrip("/")
 dossier = Path(sys.argv[2] if len(sys.argv) > 2 else Path(__file__).parent / "qr-codes")
 dossier.mkdir(parents=True, exist_ok=True)
 
-for nom, url in [("qr-1-menu-photos", base + "/carte.html"), ("qr-2-site-web", base + "/")]:
+for nom, url in [("qr-1-menu-photos", base + "/menu.png"), ("qr-2-site-web", base + "/")]:
     qr = segno.make(url, error="q", micro=False)
     qr.save(dossier / f"{nom}.png", scale=40, border=4)
     qr.save(dossier / f"{nom}.svg", scale=10, border=4)
