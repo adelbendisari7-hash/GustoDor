@@ -1,0 +1,4 @@
+body { margin: 0; background: #EFE6D2; font: 600 1rem system-ui, sans-serif; text-align: center; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+img { display: block; width: min(800px, 100%); height: auto; margin: 0 auto 12px; }
+a { display: inline-block; margin: 12px 0 28px; padding: 14px 24px; border-radius: 6px; background: #050505; color: #FBF7EC; text-decoration: none; }
