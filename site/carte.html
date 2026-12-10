@@ -2,17 +2,28 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gusto D'Oro | Le menu</title>
+  <meta name="theme-color" content="#EFE6D2">
   <link rel="icon" href="assets/icone.png">
   <link rel="stylesheet" href="carte.css">
 </head>
 <body>
-  <h1>Menu Gusto D'Oro</h1>
-  <img src="carte/page-1.jpg" alt="Couverture du menu Gusto D'Oro">
-  <img src="carte/page-2.jpg" alt="Pizzas sauce tomate et sauce blanche" loading="lazy">
-  <img src="carte/page-3.jpg" alt="Sandwich Panuzzo, tacos et burgers" loading="lazy">
-  <img src="carte/page-4.jpg" alt="Gratinades, suppléments et boissons" loading="lazy">
-  <a href="index.html">Commander sur le site</a>
+  <h1>Menu Gusto D’Oro</h1>
+  <main id="pages" tabindex="0" aria-label="Pages du menu">
+    <div class="page"><img src="carte/page-1.jpg" alt="Couverture du menu Gusto D’Oro" width="1130" height="1600"></div>
+    <div class="page"><img src="carte/page-2.jpg" alt="Pizzas sauce tomate et sauce blanche" width="1054" height="1492"></div>
+    <div class="page"><img src="carte/page-3.jpg" alt="Sandwich Panuzzo, tacos et burgers" width="1130" height="1600"></div>
+    <div class="page"><img src="carte/page-4.jpg" alt="Gratinades, suppléments et boissons" width="1413" height="2000"></div>
+  </main>
+  <nav aria-label="Changer de page">
+    <button type="button" id="avant" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div>
+      <p id="numero" role="status">1 / 4</p>
+      <a href="index.html">Commander</a>
+    </div>
+    <button type="button" id="apres" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+  <script src="carte.js"></script>
 </body>
 </html>
