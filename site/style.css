@@ -80,7 +80,6 @@ a { color: inherit; }
 .bd { right: 8px; bottom: 8px; transform: scale(-1); }
 .recto h1 { width: min(440px, 92%); line-height: 0; }
 .mot-carte { font: 700 clamp(3.5rem, 17vw, 7rem)/1 Georgia, "Times New Roman", serif; letter-spacing: .02em; text-transform: uppercase; }
-.bientot { font-size: 1.1rem; color: var(--brun-texte); }
 .deco { position: absolute; pointer-events: none; }
 .deco-ble { left: 18px; top: 13%; width: clamp(60px, 16vw, 150px); }
 .deco-olive { right: 18px; bottom: 15%; width: clamp(60px, 16vw, 150px); }
@@ -90,7 +89,6 @@ a { color: inherit; }
 #site { padding-bottom: 96px; outline: none; }
 .entete { text-align: center; padding: 28px 20px 16px; }
 .entete img { width: min(320px, 78%); }
-.entete p { color: var(--brun-texte); margin-top: 8px; }
 
 .onglets {
   position: sticky; top: 0; z-index: 5;

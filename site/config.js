@@ -1,4 +1,4 @@
-// Réglages à compléter à l'ouverture du restaurant.
+// Réglages à compléter avec les coordonnées du restaurant.
 window.CONFIG = {
   // Numéro WhatsApp au format international, chiffres seulement. Ex. "213550000000"
   whatsapp: "",

@@ -174,7 +174,7 @@ function texteCommande() {
 commande.addEventListener("submit", e => {
   e.preventDefault();
   if (!C.whatsapp) {
-    $("#message").textContent = "La commande sur WhatsApp ouvrira avec le restaurant. Votre panier est gardé.";
+    $("#message").textContent = "La commande par WhatsApp n’est pas disponible pour le moment. Votre panier est gardé.";
     return;
   }
   window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(texteCommande())}`, "_blank", "noopener");
@@ -187,19 +187,20 @@ else {
   $("#appeler").removeAttribute("href");
   $("#appeler").setAttribute("role", "button");
   $("#appeler").tabIndex = 0;
-  const bientot = () => toast("Le numéro sera disponible à l'ouverture");
+  const bientot = () => toast("Le numéro n’est pas disponible pour le moment");
   $("#appeler").addEventListener("click", bientot);
   $("#appeler").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bientot(); } });
 }
 
-$("#infos").innerHTML = [C.adresse, C.horaires].filter(Boolean).map(esc).join("<br>")
-  || "Adresse et horaires bientôt disponibles.";
+$("#infos").innerHTML = [C.adresse, C.horaires].filter(Boolean).map(esc).join("<br>");
 if (C.mapsUrl) $("#infos").insertAdjacentHTML("beforeend", `<br><a href="${esc(C.mapsUrl)}" target="_blank" rel="noopener">Itinéraire</a>`);
 
+// la section reste masquée tant qu'il n'y a ni avis ni lien Google
+$("#avis").hidden = !C.avis.length && !C.avisGoogleUrl;
 $("#avis-contenu").innerHTML =
   (C.avis.length
     ? C.avis.map(a => `<blockquote><p class="etoiles" aria-label="${a.note} sur 5">${"★".repeat(a.note)}${"☆".repeat(5 - a.note)}</p><p>${esc(a.texte)}</p><cite>${esc(a.nom)}</cite></blockquote>`).join("")
-    : "<p>Nous ouvrons bientôt. Les avis de nos clients apparaîtront ici après leur première visite.</p>")
+    : "")
   + (C.avisGoogleUrl ? `<a class="btn" href="${esc(C.avisGoogleUrl)}" target="_blank" rel="noopener">Voir et laisser un avis sur Google</a>` : "");
 
 /* ---------- Message court ---------- */
